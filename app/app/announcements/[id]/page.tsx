@@ -51,7 +51,7 @@ export default async function AppDetail({ params }: { params: { id: string } }) 
         )}
         <div className="flex items-start justify-between gap-2">
           <h1 className="min-w-0 break-words text-base font-bold leading-snug text-ink">{item.title}</h1>
-          <DDayBadge applyEnd={item.apply_end} />
+          <DDayBadge applyEnd={item.apply_end} renderedAt={Date.now()} />
         </div>
         <div className="mt-2"><CategoryChips ids={item.category_ids} /></div>
         {isYouthCenter ? (

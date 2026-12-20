@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { supabaseAnonCached as supabaseAnon } from "@/lib/supabase/anon";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const SITE_URL = "https://aisup.co.kr";
 const PAGE_SIZE = 1000;
