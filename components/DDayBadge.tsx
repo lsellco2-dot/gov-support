@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 // 이 서비스의 시그니처: 모든 공고 카드의 우측에 붙는 마감 배지
-// 상세 페이지는 하루 동안 캐시되므로, 서버가 그린 날짜 대신 브라우저에서
-// 오늘 날짜로 D-day를 다시 계산한다(첫 화면은 서버 값으로 그려 화면 불일치 없음).
+// D-day는 브라우저에서 오늘 날짜로 계산한다. 캐시되는 페이지는 renderedAt을 넘기지 않아
+// 첫 화면에 마감 날짜(~월.일)만 그리고, 요청마다 그리는 페이지만 서버 시각을 넘긴다.
 export default function DDayBadge({
   applyEnd,
   renderedAt,
@@ -12,7 +12,7 @@ export default function DDayBadge({
   applyEnd: string | null;
   renderedAt?: number;
 }) {
-  const [now, setNow] = useState<number>(() => renderedAt ?? Date.now());
+  const [now, setNow] = useState<number | null>(renderedAt ?? null);
   useEffect(() => {
     setNow(Date.now());
   }, []);
@@ -21,6 +21,14 @@ export default function DDayBadge({
     return (
       <span className="shrink-0 rounded-badge px-2 py-0.5 text-xs font-semibold bg-slate-100 text-subtle">
         상시/미정
+      </span>
+    );
+  }
+  if (now === null) {
+    const [, month, day] = applyEnd.split("-");
+    return (
+      <span className="shrink-0 rounded-badge px-2 py-0.5 text-xs font-bold tabular-nums bg-primary-light text-primary">
+        {`~${Number(month)}.${Number(day)}`}
       </span>
     );
   }

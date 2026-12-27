@@ -31,8 +31,9 @@ function getClient(): SupabaseClient {
   return client;
 }
 
-// ISR 페이지(공고 상세·사이트맵)용: 결과를 1시간 캐시한다. no-store를 쓰면
+// ISR 페이지(공고 상세·사이트맵)용: 결과를 하루 캐시한다. no-store를 쓰면
 // Next.js가 페이지를 동적으로 바꿔 버려 캐시 페이지에서 오류가 난다.
+// 페이지의 revalidate(하루)보다 짧으면 Next.js가 짧은 쪽에 맞춰 페이지까지 자주 다시 만든다.
 function getCachedClient(): SupabaseClient {
   if (!cachedClient) {
     const { url, key } = readEnv();
@@ -40,7 +41,7 @@ function getCachedClient(): SupabaseClient {
       auth: { persistSession: false },
       global: {
         fetch: (input, init) =>
-          fetch(input, { ...init, next: { revalidate: 3600 } }),
+          fetch(input, { ...init, next: { revalidate: 86400 } }),
       },
     });
   }

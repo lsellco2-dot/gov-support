@@ -19,7 +19,8 @@ const getCachedAnnouncement = cache(getAnnouncement);
 
 // 공고는 하루 한 번 수집되므로 하루 캐시로 충분하다. 검색 로봇이 같은 공고를
 // 여러 번 열어도 서버는 하루에 한 번만 다시 그린다(Vercel CPU 절약).
-// D-day 배지는 브라우저에서 오늘 날짜로 다시 계산한다(DDayBadge).
+// D-day 배지는 브라우저에서 오늘 날짜로 계산한다(DDayBadge). 여기서 현재 시각을 넘기면
+// 내용이 같은 공고도 매번 다른 화면으로 저장되어 Vercel ISR 쓰기가 늘어난다.
 export const revalidate = 86400;
 
 export function generateStaticParams() {
@@ -87,7 +88,7 @@ export default async function DetailPage({ params }: { params: { id: string } })
         )}
         <div className="flex items-start justify-between gap-3">
           <h1 className="min-w-0 break-words text-xl font-bold leading-snug text-ink">{item.title}</h1>
-          <DDayBadge applyEnd={item.apply_end} renderedAt={Date.now()} />
+          <DDayBadge applyEnd={item.apply_end} />
         </div>
         <div className="mt-3">
           <CategoryChips ids={item.category_ids} />
