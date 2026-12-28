@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       recover_enara:
-        description: '운영자: 오늘 실패한 e나라도움만 1회 복구 (복지로 한도 우회 불가)'
+        description: '운영자: 오늘 실패한 e나라도움만 1회 복구'
         type: boolean
         default: false
 
@@ -26,7 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [enara, bokji-central, bokji-local]
+        # 복지로(bokji-central, bokji-local)는 2026-12-28 운영자 요청으로 중지했다. 다시 켜려면 여기에 추가한다.
+        source: [enara]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
