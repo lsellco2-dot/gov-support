@@ -83,8 +83,8 @@ INGEST_ENARA_ENABLED=true npm run ingest:expanded -- --source=enara --all --appl
 
 ## 정기 수집 및 상세 보강 (2026-10-16 추가)
 
-> 2026-12-28: 복지로 중앙/지자체 상세 보강의 매일 실행을 중지했다. 지금은 e나라도움만 돈다. 이미 저장한 복지로 공고는 그대로 둔다.
-> 아래 복지로 설명은 다시 켤 때를 위한 기록이다. 다시 켜려면 `expanded-sources.yml`의 `matrix.source`에 추가한다.
+> 2026-12-28: 복지로 중앙/지자체의 매일 실행을 모두 중지했다(Actions 상세 보강 + Vercel 06:00 목록 cron). Actions는 e나라도움만 돈다. 이미 저장한 복지로 공고는 그대로 둔다.
+> 아래 복지로 설명은 다시 켤 때를 위한 기록이다. 다시 켜려면 `expanded-sources.yml`의 `matrix.source`에 추가하고 `lib/ingest/adapters/bokji.ts`의 `paused`를 지운다.
 
 - `.github/workflows/expanded-sources.yml`: 매일 08:17 KST 예약, GitHub Actions 대기열에 따라 지연될 수 있다.
 - e나라도움 전체 CLI 수집과 복지로 중앙/지자체 상세 보강을 서로 독립된 작업으로 실행한다. 각 작업 제한시간 60분.

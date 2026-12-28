@@ -42,6 +42,8 @@ export interface SourceAdapter {
   skipHtmlDetails?: boolean;
   /** Excluded from the shared HTTP cron; explicitly run via the server CLI. */
   requiresLongRunningJob?: boolean;
+  /** 매일 도는 자동 수집에서 뺀다. 출처를 직접 지정한 수동 실행은 가능하다. */
+  paused?: boolean;
   fetchDetail?: (announcement: NormalizedAnnouncement) => Promise<FetchedAnnouncementDetail>;
   /** 페이지 단위로 원본 아이템 배열을 yield. 전량 수집. */
   fetchPages(opts: { serviceKey: string }): AsyncGenerator<unknown[]>;

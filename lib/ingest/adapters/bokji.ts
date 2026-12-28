@@ -12,6 +12,8 @@ export function createBokjiAdapter(local: boolean): SourceAdapter {
     sourceCode, keyEnv,
     name: local ? "복지로 지자체 복지서비스" : "복지로 중앙부처 복지서비스",
     enableEnv: local ? "INGEST_BOKJI_LOCAL_ENABLED" : "INGEST_BOKJI_CENTRAL_ENABLED",
+    // 2026-12-28 운영자 요청으로 중지. 환경변수가 true여도 매일 수집하지 않는다.
+    paused: true,
     skipHtmlDetails: true,
     async *fetchPages({ serviceKey }) {
       let collected = 0;

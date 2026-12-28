@@ -48,6 +48,7 @@ export async function runIngest(only?: string[]): Promise<IngestResult[]> {
   const targets = [...adapters, ...expandedAdapters].filter(
     (a) => !only || only.length === 0 || only.includes(a.sourceCode)
   ).filter(a => !a.requiresLongRunningJob || only?.includes(a.sourceCode))
+    .filter(a => !a.paused || only?.includes(a.sourceCode))
     .filter(a => !a.enableEnv || process.env[a.enableEnv] === "true" || only?.includes(a.sourceCode));
 
   const results: IngestResult[] = [];

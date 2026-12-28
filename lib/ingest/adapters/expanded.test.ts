@@ -180,3 +180,23 @@ test("복지로 상세조회는 지원대상을 보존하고 시행종료일을 
     else process.env.BOKJI_LOCAL_API_KEY = before;
   }
 });
+
+test("중지한 복지로는 환경변수가 켜져 있어도 매일 수집에서 요청하지 않는다", async t => {
+  const env = { DATA_GO_KR_KEY: "fixture", NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "fixture", INGEST_BOKJI_CENTRAL_ENABLED: "true", INGEST_BOKJI_LOCAL_ENABLED: "true" };
+  const before = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  const urls: string[] = [];
+  t.mock.method(console, "error", () => {});
+  t.mock.method(console, "warn", () => {});
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL) => { urls.push(String(input)); return new Response("", { status: 400 }); });
+  try {
+    const results = await runIngest();
+    assert.ok(results.length > 0);
+    assert.equal(results.some(result => result.source.startsWith("bokji")), false);
+    assert.equal(urls.some(url => url.includes("B554287")), false);
+  } finally {
+    for (const [key, value] of Object.entries(before)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+});
